@@ -49,10 +49,7 @@ The four arenas have ambient lighting and motion, impact reactions and knockout 
 
 ## Character art and preview
 
-The [fighter study](output/fighter-study/README.md) contains the complete versioned
-roster, Judge Jev expressions, original generation prompts, and a standalone
-animation preview. E2B v2 and Modal v1 define the approved visual style. Earlier
-designs remain available; `roster.json` identifies the active sheets.
+The [fighter study](output/fighter-study/README.md) contains the active sheets, Judge Jev expressions and standalone preview. E2B v2 and Modal v1 define the visual style. Git history preserves earlier designs.
 
 ```sh
 python3 -m http.server 4174 --bind 127.0.0.1 --directory output/fighter-study
