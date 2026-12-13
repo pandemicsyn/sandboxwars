@@ -54,6 +54,13 @@ Shared links read stored verdicts without inference. Earlier fights retain outco
 
 ## Cache and rate limit
 
+The Worker caches successful public GET responses at the edge. Recorded fights
+use the fight ID for 24 hours. The catalog uses the dataset hash, model and
+prompt version for one hour, so a provider update switches keys on deploy.
+Bump the cache path version in `edge-cache.ts` for incompatible response changes.
+Clients still receive `no-store`. Case files always check the current dataset.
+Submissions, admin endpoints and errors bypass edge storage.
+
 D1 stores the normalized selection, exact judging request, raw validated response,
 versions and creation time. Its primary key hashes the canonical judging request,
 global launch-provider dataset hash, prompt version, pinned model and
