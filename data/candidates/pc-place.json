@@ -1,0 +1,129 @@
+{
+  "$schema": "../provider.schema.json",
+  "id": "pc-place",
+  "product": "PC Place Linux PCs",
+  "plan": "Pay as you go (per-minute, card on file)",
+  "features": {
+    "hosted": true,
+    "self_hosted": false,
+    "byoc": false,
+    "gpu": false,
+    "custom_images": true,
+    "persistent_filesystem": true,
+    "filesystem_snapshots": true,
+    "memory_snapshots": true,
+    "pause_resume": true,
+    "network_isolation": true,
+    "egress_allowlist": true,
+    "exposed_https_service": true,
+    "secrets_management": true,
+    "shared_filesystem": false,
+    "free_tier": false
+  },
+  "limits": {
+    "max_session_hours": "unlimited",
+    "max_concurrency": 6,
+    "max_vcpu": 32,
+    "max_memory_gib": 256
+  },
+  "startup_claim": "Vendor claim: about 2 s when a PC of that size is waiting, about 16 s otherwise.",
+  "pricing": {
+    "currency": "USD",
+    "benchmark_version": 1,
+    "checked_at": "2026-12-20",
+    "sources": [
+      "https://pc.place/llms.txt",
+      "https://pc.place/docs/agents.md"
+    ],
+    "scenarios": {
+      "one-shot": {
+        "monthly_usd": 0.13,
+        "plan": "Pay as you go (2 GB RAM, 1 vCPU size)",
+        "calculation": "1,000 runs × 1 billed minute (per-minute billing rounds each 30 s run up) = 16.666667 h × $0.008 per hour for the 2 GB / 1 vCPU / 20 GB disk size. Scratch disk included. No monthly fee."
+      },
+      "short-agents": {
+        "monthly_usd": 2.67,
+        "plan": "Pay as you go (4 GB RAM, 2 vCPU size)",
+        "calculation": "166.666667 h × $0.016 per hour for the 4 GB / 2 vCPU / 30 GB disk size. Scratch disk included. No monthly fee."
+      },
+      "long-agents": {
+        "monthly_usd": 12.0,
+        "plan": "Pay as you go (8 GB RAM, 2 vCPU size)",
+        "calculation": "400 h × $0.03 per hour for the 8 GB / 2 vCPU / 50 GB disk size. Each 4 h run is far below the $15 monthly cap per PC. Scratch disk included. No session limit."
+      },
+      "rl": {
+        "unavailable": "Needs about 7 sandboxes at once (4 vCPU size is 16 GB RAM, $0.058/h, 5,000 h = $290.00); accounts start at 6 sandboxes / 32 GB at once, more on request."
+      }
+    }
+  },
+  "evidence": {
+    "checked_at": "2026-12-20",
+    "sources": [
+      {
+        "url": "https://pc.place/llms.txt",
+        "fields": [
+          "id",
+          "product",
+          "plan",
+          "startup_claim",
+          "features.hosted",
+          "features.gpu",
+          "features.free_tier",
+          "features.pause_resume",
+          "features.memory_snapshots",
+          "features.filesystem_snapshots",
+          "features.persistent_filesystem",
+          "features.network_isolation",
+          "features.egress_allowlist",
+          "features.exposed_https_service",
+          "limits.max_session_hours",
+          "limits.max_vcpu",
+          "limits.max_memory_gib"
+        ],
+        "note": "KVM VMs billed by the minute, capped at the monthly price; 1 GB/1 vCPU to 256 GB/32 vCPU. 'it runs until you stop it, with no session limit.' Pause keeps memory, storage-only billing. Fork running PCs. Internet on/off/allowlist. Ports at https://<port>-<name>.on.pc.place. Daily snapshots. No GPU. Free starter is a one-time 30-min trial."
+      },
+      {
+        "url": "https://pc.place/docs/agents.md",
+        "fields": [
+          "limits.max_concurrency",
+          "features.memory_snapshots",
+          "features.network_isolation",
+          "features.egress_allowlist"
+        ],
+        "note": "POST /v1/pcs/{name}/fork: 'copies with the same memory and disk'. PUT /v1/pcs/{name}/internet: off, on, or allowlist of host names. 'Your account's limits apply (6 PCs and 32 GB at once by default)'."
+      },
+      {
+        "url": "https://pc.place/guides/custom-images-for-ai-agents",
+        "fields": [
+          "features.custom_images"
+        ],
+        "note": "Save a set-up PC as an image or build one from a Dockerfile (POST /v1/images), then start new PCs from it."
+      },
+      {
+        "url": "https://pc.place/guides/ai-agent-secrets",
+        "fields": [
+          "features.secrets_management"
+        ],
+        "note": "Keys are given to the PC's host with the hosts they're for; programs on the PC use a placeholder and the host puts the real key into their HTTPS requests on the way out, so the agent can use but not read the key."
+      },
+      {
+        "url": "https://pc.place/guides/persistent-volumes-for-ai-agents",
+        "fields": [
+          "features.shared_filesystem",
+          "features.persistent_filesystem"
+        ],
+        "note": "Named persistent volumes, but 'a volume is in one PC at a time' (ext4), so no simultaneous writable mounts across PCs."
+      },
+      {
+        "url": "https://pc.place/security",
+        "fields": [
+          "features.hosted",
+          "features.self_hosted",
+          "features.byoc",
+          "features.network_isolation"
+        ],
+        "note": "Each PC runs under KVM with its own kernel on PC Place's own servers in one data center (Vint Hill, Virginia, US); no self-hosted or bring-your-own-cloud option is offered. PCs can't reach each other, the host or a cloud metadata address."
+      }
+    ]
+  }
+}
