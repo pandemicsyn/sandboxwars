@@ -8,6 +8,6 @@
 
 ## Artwork (if applicable)
 
-<!-- Include prompt/reference locations and what you checked in the preview. Omit for research changes. -->
+<!-- New provider? We welcome artwork and roster entries in this PR. See CONTRIBUTING.md. Include a preview, references, any generation prompt and the checks you ran. For research alone, omit this section or share a fighter brief. -->
 
-<!-- GitHub runs validation automatically. Maintainers handle roster activation. Never include tokens or private configuration. -->
+<!-- GitHub runs validation automatically. Merging approves included roster changes. Never include tokens or private configuration. -->

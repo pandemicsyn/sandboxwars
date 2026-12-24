@@ -5,7 +5,9 @@ description: Research official sandbox documentation and prepare one validated S
 
 # Research a provider
 
-Read [the field guide](../../../data/CONTRIBUTING.md) and inspect the existing profile under `data/matrix`. For a new product copy `data/matrix/daytona.json` to `data/candidates/<id>.json` and replace every example field. Keep the JSON Schema reference. Do not add artwork or activate a candidate unless requested.
+Read [the field guide](../../../data/CONTRIBUTING.md) and inspect the existing profile under `data/matrix`. For a new provider, aim to submit a playable fighter alongside the research. Follow the [fighter skill](../create-sandbox-fighter/SKILL.md) and [roster checklist](../../../CONTRIBUTING.md#add-a-playable-provider) to include artwork and roster activation in the same PR. Merge is approval.
+
+Copy `data/matrix/daytona.json` to `data/matrix/<id>.json` for a playable provider. For research-only requests or when art is unavailable, use `data/candidates/<id>.json` and optionally include a fighter brief in the PR. Replace every example field and keep the JSON Schema reference.
 
 Check the product website, pricing tables and official docs. For ambiguous features, double-check the SDK or REST API. Record documented support as true and otherwise false. Cite what you checked and note plan or region restrictions. Preserve unchanged facts when making a targeted correction. Use separate dates for reviewed billing and evidence.
 
@@ -22,4 +24,4 @@ Read [benchmarks.json](../../../data/benchmarks.json) for the current version, r
 
 With Cost selected, the Worker looks up the first matching override or the base scenario. It checks eligibility and compares the submitted totals directly. Within 5% of the lower bill is a cost tie. With another priority, Jev may weigh a tradeoff using the totals. The calculation appears in View sources. Free tier remains a separate filter. See the [field guide](../../../data/CONTRIBUTING.md) for examples and no-contest rules.
 
-Run `npm run provider:check -- <path>`. Verify every amount against the sources because validation checks structure and limits, not the arithmetic. Report the changed facts, sources, calculations and caveats. Submit only the profile. No deployment, secrets or paid calls are needed.
+Run `npm run provider:check -- <path>`. Verify every amount against the sources because validation checks structure and limits, not the arithmetic. Report the changed facts, sources, calculations and caveats. No deployment, secrets or paid calls are needed.

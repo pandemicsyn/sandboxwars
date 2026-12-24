@@ -1,6 +1,6 @@
 import type { roster } from './schema';
 
-// House opinions. Never provider-submitted or inferred from technical evidence.
+// House opinions. Maintainers review provisional entries. Keep ratings separate from technical evidence.
 export const tiers = ['S', 'A', 'B', 'C', 'D', 'F'] as const;
 export const talk = ['None', 'Reasonable', 'Annoying'] as const;
 type Rating = { vibes_tier: (typeof tiers)[number]; shit_talk_penalty: 0 | 1 | 2 };
