@@ -53,7 +53,7 @@ demo. Preserve feet, anatomy, mask shape, equipment sides, and costume across th
 idle loop. Damage belongs only in the two aftermath poses. Require generous
 transparent gutters and no text, drawn checkerboard, floor, or cast ground shadow.
 
-Use a new versioned filename for a replacement. Once approved, update the roster and remove the superseded sheet. Git history preserves prior versions. Include the prompt, tool, reference filenames and relevant public URLs in the PR description. Omit private paths.
+Use a new versioned filename for a replacement. In the same PR, update the roster and remove the superseded sheet. Git history preserves prior versions. Include the prompt, tool, reference filenames and relevant public URLs in the PR description. Omit private paths.
 
 Inspect the generated sheet before integration. Generation often ignores grid
 padding or changes small details: verify all nine figures, true transparency,
@@ -72,8 +72,7 @@ fighter. Keep approved characters unchanged unless the request includes them.
 
 For a playable fighter, follow the combat sheet section of the atlas contract. Sketch a wind-up, hit and recovery for a product-specific move. Provide four varied callouts and at least two victory lines. Describe an optional distinct knockout and rivalry. Inspect src/arena/callouts.ts, specials.ts, choreography.ts and cinematics.ts before integration. Test readable captions and both corners on phone and desktop. The study preview covers idle and results only.
 
-Maintainers activate approved fighters in this repository.
-Update the preview and its metadata. Run `npm run validate:art`.
+For a new playable provider, complete the [roster checklist](../../../CONTRIBUTING.md#add-a-playable-provider) in the same PR as the artwork. Merge approves activation. For a study alone, update the preview and its metadata and run `npm run validate:art`.
 
 Serve the study (reuse an existing server when available):
 

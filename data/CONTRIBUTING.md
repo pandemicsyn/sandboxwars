@@ -1,6 +1,8 @@
 # Add or update a sandbox provider
 
-Submit **one JSON file**. For a correction, edit the existing file under [matrix](matrix). For a new provider, copy [Daytona](matrix/daytona.json) to `candidates/your-provider.json` under this directory and replace all its data, including the links. Use the same lowercase, hyphenated ID in the file and filename. Keep the relative `$schema` link for editor hints. Fighter art and roster activation can follow separately.
+Use **one profile per provider**. For a correction, edit the existing file. For a new provider, copy [Daytona](matrix/daytona.json) and replace all its data, including the links. Keep the JSON Schema reference and use the same lowercase, hyphenated ID in the file and filename.
+
+We encourage you to [add a playable provider](../CONTRIBUTING.md#add-a-playable-provider) with artwork and roster entries in the same PR. Use `data/matrix/<id>.json` for that path. Research-only submissions go in `data/candidates/<id>.json`.
 
 From the repository root after installing dependencies, run the following command with your file path.
 
@@ -8,7 +10,7 @@ From the repository root after installing dependencies, run the following comman
 npm run provider:check -- data/matrix/daytona.json
 ```
 
-The checker accepts a candidate without a roster entry. It checks field names, scenario coverage, values, plan limits and citations, then prints monthly estimates for four workloads. Check the numbers against the provider’s calculator or a hand calculation. Reviewers verify the actual sources. Leave generated files to the maintainer.
+The checker accepts a candidate without a roster entry. It checks field names, scenario coverage, values, plan limits and citations, then prints monthly estimates for four workloads. Check the numbers against the provider’s calculator or a hand calculation. Reviewers verify the actual sources. For roster changes, run `npm run catalog:generate` and include the generated changes.
 
 ## What goes in the file
 

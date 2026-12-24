@@ -8,7 +8,7 @@ The [provider data](data/README.md) comes from public docs. The finishing moves 
 
 ## Contributing
 
-Contributions are welcome. Please follow the format in the relevant skill.
+Adding a provider? We encourage you to [submit a playable fighter](CONTRIBUTING.md#add-a-playable-provider) with artwork and roster entries in the same PR. Research-only contributions are welcome too.
 
 - [Provider research](.agents/skills/research-sandbox-provider/SKILL.md) — add or update one JSON profile with sources.
 - [Fighter design](.agents/skills/create-sandbox-fighter/SKILL.md) — create a fighter, sprite sheet or signature move.
